@@ -1,0 +1,263 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sports Shoes - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Reset & base */
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #fafafa;
+        color: #333;
+      }
+      a {
+        text-decoration: none;
+        color: #d62828;
+      }
+      a:hover { text-decoration: underline; }
+
+      header {
+        background-color: #338BA8;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      header h1 {
+        margin: 0;
+        display: flex;
+        align-items: center;
+        font-size: 1.8rem;
+      }
+    .logo {
+    width: 150px;
+    height: auto;
+    margin-right: 10px;
+  }
+
+
+      nav ul {
+        list-style: none;
+        display: flex;
+        gap: 1.3rem;
+        margin: 0;
+        padding: 0;
+      }
+      nav ul li a {
+        color: white;
+        font-weight: 600;
+        padding: 0.4rem 0.7rem;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+      }
+      nav ul li a:hover,
+      nav ul li a.active {
+        background-color: #d62828;
+      }
+
+      .menu-toggle {
+        font-size: 1.8rem;
+        background: none;
+        border: none;
+        color: white;
+        display: none;
+        cursor: pointer;
+      }
+
+      nav ul.show {
+        display: block;
+        position: absolute;
+        top: 65px;
+        right: 2rem;
+        background: #1e1e1e;
+        padding: 1rem;
+        border-radius: 8px;
+      }
+      nav ul.show li {
+        margin-bottom: 0.8rem;
+      }
+
+      main {
+        max-width: 960px;
+        margin: 3rem auto;
+        padding: 0 1rem;
+        background: white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      #welcome h2 {
+        font-size: 2.8rem;
+        margin-bottom: 1rem;
+        color: #d62828;
+      }
+
+      #welcome p {
+        font-size: 1.15rem;
+        line-height: 1.6;
+        max-width: 650px;
+        margin: 0 auto 2.5rem;
+        color: #555;
+      }
+
+      .btn {
+        background-color: #d62828;
+        color: white;
+        font-weight: 700;
+        padding: 0.85rem 2.5rem;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(214, 40, 40, 0.4);
+        transition: background-color 0.3s ease;
+      }
+      .btn:hover {
+        background-color: #a61c1c;
+      }
+
+      footer {
+        background-color: #338BA8;
+        color: white;
+        padding: 2rem 1rem 2rem 2rem;
+        margin-top: 4rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        font-size: 0.9rem;
+      }
+      footer p { margin: 0 0 1rem 0; }
+      footer .col {
+        max-width: 320px;
+        margin-bottom: 1.5rem;
+      }
+      footer .col h4 {
+        margin-bottom: 0.8rem;
+        font-size: 1.1rem;
+        color: #ff7b00;
+      }
+      footer .icon i {
+        font-size: 1.2rem;
+        margin-right: 12px;
+        color: white;
+        cursor: pointer;
+        transition: color 0.3s ease;
+      }
+      footer .icon i:hover {
+        color: #ff7b00;
+      }
+      footer .row img {
+        height: 50px;
+        margin-right: 10px;
+        cursor: pointer;
+      }
+      footer img {
+    max-width: 100%;  /* Makes the image responsive */
+    height: auto;     /* Maintains aspect ratio */
+    width: 150px;     /* Set a specific width */
+    margin-top: 1rem; /* Optional: Adds some space above the image */
+  }
+
+      
+
+      @media (max-width: 768px) {
+        nav ul {
+          display: none;
+          flex-direction: column;
+          width: 180px;
+        }
+        .menu-toggle { display: block; }
+        footer {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        footer .col {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+  <header>
+    <h1>
+      <img src="logo.png" alt="Sports Shoes" class="logo"> Sports Shoes
+    </h1>
+
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+
+    <nav id="main-nav">
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="mission.html">Mission & Vision</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="testimonials.html">Testimonials</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faqs.html">FAQs</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="welcome">
+      <h2>Your One-Stop Sports Shoes</h2>
+      <p>Welcome to Sports Shoes, where style meets performance. From high-quality athletic footwear to the latest performance-driven designs, we provide shoes built for speed, comfort, and durability. Whether you're running, training, or dominating the court, our collection has you covered. Explore our newest arrivals and step into your best performance today.</p>
+
+      <a href="products.html" class="btn" aria-label="Browse motorcycle products">Shop Now</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="col">
+      <h4>Contact</h4>
+      <p><strong>Address:</strong> Airmens Village Barangay Mabiga Mabalacat Pampanga</p>
+      <p><strong>Phone:</strong> 09757163848</p>
+      <p><strong>Hours:</strong> Mon to Sat, 8 AM – 7 PM</p>
+      <div class="follow">
+        <h4>Follow us</h4>
+        <div class="icon">
+          <i class="fab fa-facebook-f" title="Facebook"></i>
+          <i class="fab fa-instagram" title="Instagram"></i>
+          <i class="fab fa-tiktok" title="TikTok"></i>
+          <i class="fab fa-youtube" title="YouTube"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col install">
+      <h4>Download Our App</h4>
+      <p>Get service updates & track your orders</p>
+      <div class="row">
+        <img src="app.jpg" alt="App Store download">
+        <img src="play.jpg" alt="Google Play download">
+      </div>
+      <p>Secure Payment Options</p>
+      <img src="pay.png" alt="Payment options">
+    </div>
+  </footer>
+
+  <script>
+    const toggleButton = document.getElementById('menu-toggle');
+    const navMenu = document.querySelector('nav ul');
+    toggleButton.addEventListener('click', () => {
+      navMenu.classList.toggle('show');
+    });
+  </script>
+
+  </body>
+  </html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sports Shoes – Products</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+  <style>
+    /* ----------  Base & layout  ---------- */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+      background:#fafafa;color:#333}
+    a{color:#d62828;text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* ----------  Header / Nav  ---------- */
+    header{
+      background:#338BA8;color:#fff;display:flex;align-items:center;
+      justify-content:space-between;padding:1rem 2rem;position:sticky;top:0;z-index:100}
+    header h1{margin:0;display:flex;align-items:center;font-size:1.8rem}
+    .logo{width:150px;height:auto;margin-right:10px}
+    nav ul{list-style:none;display:flex;gap:1.3rem;margin:0;padding:0}
+    nav ul li a{color:#fff;font-weight:600;padding:.4rem .7rem;border-radius:4px;
+      transition:background-color .3s}
+    nav ul li a:hover,nav ul li a.active{background:#d62828}
+    .menu-toggle{font-size:1.8rem;background:none;border:none;color:#fff;
+      display:none;cursor:pointer}
+    nav ul.show{display:block;position:absolute;top:65px;right:2rem;background:#1e1e1e;
+      padding:1rem;border-radius:8px}
+    nav ul.show li{margin-bottom:.8rem}
+
+    /* ----------  Main / Products  ---------- */
+    main{max-width:960px;margin:3rem auto;padding:0 1rem;background:#fff;
+      box-shadow:0 5px 15px rgba(0,0,0,.07);border-radius:10px;text-align:center}
+    main h2{color:#d62828;margin-bottom:.5rem}
+    main p{color:#555;margin-bottom:2rem;font-size:1.1rem}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+    .product-card{
+      background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;
+      box-shadow:0 4px 8px rgba(214,40,40,.1);text-align:center;transition:box-shadow .3s}
+    .product-card:hover{box-shadow:0 6px 15px rgba(214,40,40,.3)}
+    .product-card img{width:100%;height:180px;object-fit:contain;border-radius:6px;
+      margin-bottom:1rem;max-width:220px;margin-inline:auto}
+    .product-card h3{margin:.5rem 0;color:#d62828}
+    .product-card p{font-size:.95rem;color:#666;min-height:50px}
+    .product-card strong{display:block;margin-top:.5rem;font-size:1.1rem;color:#1e1e1e}
+    .btn{
+      margin-top:8px;background:#d62828;color:#fff;border:none;padding:.5rem 1.2rem;
+      border-radius:20px;cursor:pointer;font-weight:600;transition:background-color .3s}
+    .btn:hover{background:#a61c1c}
+
+    /* ----------  Footer  ---------- */
+    footer{
+      background:#338BA8;color:#fff;padding:2rem 1rem 2rem 2rem;margin-top:4rem;
+      display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.9rem}
+    footer p{margin:0 0 1rem 0}
+    footer .col{max-width:320px;margin-bottom:1.5rem}
+    footer .col h4{margin-bottom:.8rem;font-size:1.1rem;color:#ff7b00}
+    footer .icon i{font-size:1.2rem;margin-right:12px;color:#fff;cursor:pointer;
+      transition:color .3s}
+    footer .icon i:hover{color:#ff7b00}
+    footer .row img{height:50px;margin-right:10px;cursor:pointer}
+    footer img{max-width:100%;height:auto;width:150px;margin-top:1rem}
+
+    /* ----------  Modal  ---------- */
+    .modal-overlay{
+      position:fixed;inset:0;width:100vw;height:100vh;background:rgba(0,0,0,.5);
+      display:none;justify-content:center;align-items:center;z-index:1000}
+    .modal-overlay.show{display:flex}
+    .modal{
+      background:#fff;border-radius:10px;padding:1.5rem 2rem;max-width:400px;width:90%;
+      box-shadow:0 8px 20px rgba(0,0,0,.3);position:relative;text-align:left}
+    .modal h3{margin-top:0;color:#d62828;text-align:center}
+    .close-btn{position:absolute;top:10px;right:15px;background:none;border:none;
+      font-size:1.5rem;cursor:pointer;color:#888;transition:color .3s}
+    .close-btn:hover{color:#d62828}
+    .modal label{display:block;margin:10px 0 5px;font-weight:600}
+    .modal select,
+    .modal input[type=text]{
+      width:100%;padding:8px;border:1px solid #ccc;border-radius:5px;font-size:1rem}
+    .payment-methods label{font-weight:normal;cursor:pointer}
+    .payment-methods input[type=radio]{margin-right:8px;cursor:pointer}
+    .payment-info{margin-top:10px;font-weight:600;color:#1e1e1e;text-align:center}
+    .confirm-btn{
+      background:#d62828;color:#fff;border:none;padding:.7rem 1.4rem;border-radius:25px;
+      font-weight:700;cursor:pointer;margin-top:15px;width:100%;font-size:1.1rem;
+      transition:background-color .3s}
+    .confirm-btn:hover{background:#a61c1c}
+
+    /* ----------  Responsive tweaks  ---------- */
+    @media(max-width:768px){
+      nav ul{display:none;flex-direction:column;width:180px}
+      .menu-toggle{display:block}
+      footer{flex-direction:column;align-items:center;text-align:center}
+      footer .col{max-width:none}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><img src="logo.png" alt="Sports Shoes" class="logo"> Sports Shoes</h1>
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Our Services</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Sports Shoes & Accessories</h2>
+    <p>Premium footwear and gear for athletes who demand comfort, performance, and style.</p>
+
+    <div class="product-grid">
+      <!-- Helmet -->
+      <div class="product-card" id="helmet-card">
+        <img id="helmet-img" src="helmet.jpg" alt="Rider Helmet">
+        <h3>Adidas RapidRun</h3>
+        <p>Move with ease in men's Lite Racer shoes from adidas. Lightweight cushioning and breathable uppers bring all-day comfort.</p>
+        <strong>₱4,950</strong>
+        <button id="toggle-helmet" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="Full-Face Helmet"
+                data-price="3200"
+                data-sizes="S,M,L,XL">Order Now</button>
+      </div>
+
+      <!-- Oil -->
+      <div class="product-card" id="oil-card">
+        <img id="oil-img" src="oil.jpg" alt="Motor Oil">
+        <h3>Nike Kyrie 4</h3>
+        <p>The Nike Kyrie 4 is highly regarded for its exceptional multi-directional traction, responsive heel Zoom Air cushioning, and locked-in support.</p>
+        <strong>₱35,000 </strong>
+        <button id="toggle-oil" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="Synthetic Motor Oil"
+                data-price="850"
+                data-sizes="1 L,4 L,800 ml">Order Now</button>
+      </div>
+
+      <!-- Tire -->
+      <div class="product-card" id="tire-card">
+        <img id="tire-img" src="tire.jpg" alt="Motorcycle Tire">
+        <h3>Nike Air Presto sneakers</h3>
+        <p>The Nike Air Presto, often referred to as a "T-shirt for your feet," is designed for maximum comfort and a lightweight feel.</p>
+        <strong>₱8,590</strong>
+        <button id="toggle-tire" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="All-Terrain Tire"
+                data-price="2700"
+                data-sizes="mm120 / %70,mm150 / %70, mm80 / %90">Order Now</button>
+      </div>
+
+      <!-- Gloves -->
+      <div class="product-card" id="gloves-card">
+        <img id="gloves-img" src="gloves.jpg" alt="Motorcycle Gloves">
+        <h3>Nike Womens Vomero Plus</h3>
+        <p>The Nike Women's Vomero Plus is a maximum-cushioning daily trainer designed to provide an ultra-comfortable, responsive ride for runners of all levels.</p>
+        <strong>₱9,300</strong>
+        <button id="toggle-gloves" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="Comfort Grip Gloves"
+                data-price="1500"
+                data-sizes="S,M,L,XL">Order Now</button>
+      </div>
+
+      <!-- Battery -->
+      <div class="product-card" id="battery-card">
+        <img id="battery-img" src="battery.jpg" alt="Motorcycle Battery">
+        <h3>Curry 11 Dub Nation - Men's</h3>
+        <p>Check out the Curry 11 basketball shoes, designed with ultimate bounce, grip, and stability to let you get on the court and do your thing.</p>
+        <strong>₱9,700</strong>
+        <button id="toggle-battery" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="Standard Battery"
+                data-price="3200"
+                data-sizes="5 Ah,7 Ah">Order Now</button>
+      </div>
+
+      <!-- LED -->
+      <div class="product-card" id="led-card">
+        <img id="led-img" src="led.jpg" alt="LED Headlight">
+        <h3>NIKE KOBE 5 x UNDEFEATED </h3>
+        <p>The shoes feature a carbon fiber shank plate for torsional rigidity, improving stability during quick cuts.</p>
+        <strong>₱24,000 </strong>
+        <button id="toggle-led" class="btn">View Options</button>
+        <button class="btn order-btn"
+                data-product="LED Headlight"
+                data-price="1800"
+                data-sizes="3000 K,6000 K">Order Now</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ----------  Order Modal  ---------- -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close-btn" id="close-modal" aria-label="Close modal">&times;</button>
+    <h3>Order Product</h3>
+
+    <p id="product-name"></p>
+    <p><strong>Total Price: ₱<span id="total-price"></span></strong></p>
+
+    <label for="size-select">Size / Variant:</label>
+    <select id="size-select"></select>
+
+    <div class="payment-methods" style="margin-top:10px">
+      <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label><br>
+      <label><input type="radio" name="payment" value="paymaya"> PayMaya</label><br>
+      <label><input type="radio" name="payment" value="gcash"> GCash</label>
+    </div>
+
+    <div id="paymaya-info" class="payment-info" style="display:none">
+      PayMaya Number: <strong>09757163848</strong>
+    </div>
+    <div id="gcash-info" class="payment-info" style="display:none">
+      GCash Number: <strong>09757163848</strong>
+    </div>
+
+    <label id="address-label" for="address-input">Delivery Address:</label>
+    <input type="text" id="address-input" placeholder="Enter your delivery address" required>
+
+    <button class="confirm-btn" id="confirm-order">Confirm Order</button>
+  </div>
+</div>
+
+<footer>
+  <div class="col">
+    <h4>Contact</h4>
+    <p><strong>Address:</strong> Airmens Village, Brgy. Mabiga, Mabalacat, Pampanga</p>
+    <p><strong>Phone:</strong> 09757163848</p>
+    <p><strong>Hours:</strong> Mon–Sat 8 AM – 7 PM</p>
+    <div class="follow">
+      <h4>Follow us</h4>
+      <div class="icon">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+        <i class="fab fa-tiktok" title="TikTok"></i>
+        <i class="fab fa-youtube" title="YouTube"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col install">
+    <h4>Download Our App</h4>
+    <p>Get service updates &amp; track your orders</p>
+    <div class="row">
+      <img src="app.jpg" alt="App Store">
+      <img src="play.jpg" alt="Google Play">
+    </div>
+    <p>Secure Payment Options</p>
+    <img src="pay.png" alt="Payments">
+  </div>
+</footer>
+
+<!-- ----------  JavaScript  ---------- -->
+<script>
+  /*  Nav toggle  */
+  document.getElementById('menu-toggle').addEventListener('click',()=>{
+    document.querySelector('nav ul').classList.toggle('show');
+  });
+
+  /* ----------  “View Options” image cycling  ---------- */
+  const cycles=[
+    {btn:'toggle-helmet',img:'helmet-img',imgs:['helmet.jpg','helmet-blue.jpg','helmet11.jpg','images.jpeg']},
+    {btn:'toggle-oil',   img:'oil-img',   imgs:['oil.jpg','oil2.jpg','oil3.jpg']},
+    {btn:'toggle-tire',  img:'tire-img',  imgs:['tire.jpg','tire2.jpg','tire3.jpg']},
+    {btn:'toggle-gloves',img:'gloves-img',imgs:['gloves.jpg','gloves2.jpg','gloves3.jpg']},
+    {btn:'toggle-battery',img:'battery-img',imgs:['battery.jpg','battery2.jpg','battery3.jpg']},
+    {btn:'toggle-led',   img:'led-img',   imgs:['led.jpg','led2.jpg','led3.jpg']}
+  ];
+  cycles.forEach(({btn,img,imgs})=>{
+    let i=0;
+    document.getElementById(btn).addEventListener('click',()=>{
+      i=(i+1)%imgs.length;
+      document.getElementById(img).src=imgs[i];
+    });
+  });
+
+  /* ----------  Order modal  ---------- */
+  const modal=document.getElementById('order-modal');
+  const sizeSelect=document.getElementById('size-select');
+  const productNameEl=document.getElementById('product-name');
+  const totalPriceEl=document.getElementById('total-price');
+  let currentProduct='',currentPrice='';
+
+  /* open modal */
+  document.querySelectorAll('.order-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      currentProduct=btn.dataset.product;
+      currentPrice=btn.dataset.price;
+      const sizes=btn.dataset.sizes.split(',');
+      /* populate size dropdown */
+      sizeSelect.innerHTML=sizes.map(s=>`<option value="${s.trim()}">${s.trim()}</option>`).join('');
+      productNameEl.textContent=currentProduct;
+      totalPriceEl.textContent=parseInt(currentPrice).toLocaleString();
+      /* reset payment + address */
+      document.querySelector('input[value="cod"]').checked=true;
+      document.getElementById('paymaya-info').style.display='none';
+      document.getElementById('gcash-info').style.display='none';
+      document.getElementById('address-input').value='';
+      document.getElementById('address-label').style.display='block';
+      document.getElementById('address-input').style.display='block';
+      modal.classList.add('show');
+    });
+  });
+
+  /* close modal */
+  document.getElementById('close-modal').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{ if(e.target===modal){modal.classList.remove('show')} });
+
+/* payment method toggle */
+document.querySelectorAll('input[name="payment"]').forEach(r => {
+  r.addEventListener('change', () => {
+    const pay = r.value,
+          pm = document.getElementById('paymaya-info'),
+          gc = document.getElementById('gcash-info'),
+          addrLbl = document.getElementById('address-label'),
+          addrInp = document.getElementById('address-input');
+
+    pm.style.display = pay === 'paymaya' ? 'block' : 'none';
+    gc.style.display = pay === 'gcash' ? 'block' : 'none';
+    addrLbl.style.display = 'block';
+    addrInp.style.display = 'block';
+  });
+});
+
+/* confirm order */
+document.getElementById('confirm-order').addEventListener('click', () => {
+  const pay = document.querySelector('input[name="payment"]:checked').value;
+  const addr = document.getElementById('address-input').value.trim();
+  if (!addr) {
+    alert('Please enter your delivery address.');
+    return;
+  }
+  const size = sizeSelect.value;
+  alert(
+`Thank you!
+Product: ${currentProduct}
+Size/Variant: ${size}
+Price: ₱${parseInt(currentPrice).toLocaleString()}
+Payment: ${pay.toUpperCase()}
+Deliver to: ${addr}`
+  );
+  modal.classList.remove('show');
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* Reset & Base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+}
+a {
+  text-decoration: none;
+  color: #d62828;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Header */
+header {
+  background-color: #338BA8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+header h1 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  font-size: 1.8rem;
+}
+    .logo {
+  width: 150px;
+  height: auto;
+  margin-right: 10px;
+}
+/* Navigation */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+  margin: 0;
+  padding: 0;
+}
+nav ul li a {
+  color: white;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+nav ul li a:hover,
+nav ul li a.active {
+  background-color: #d62828;
+}
+.menu-toggle {
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: white;
+  display: none;
+  cursor: pointer;
+}
+nav ul.show {
+  display: block;
+  position: absolute;
+  top: 65px;
+  right: 2rem;
+  background: #1a1a1a;
+  padding: 1rem;
+  border-radius: 8px;
+}
+nav ul.show li {
+  margin-bottom: 0.8rem;
+}
+
+/* Main */
+main {
+  max-width: 960px;
+  margin: 3rem auto;
+  padding: 1rem;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+  border-radius: 10px;
+  text-align: center;
+}
+main h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  color: #d62828;
+}
+main p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #444;
+  max-width: 800px;
+  margin: 1rem auto;
+}
+
+/* Button */
+.btn {
+  background-color: #d62828;
+  color: white;
+  font-weight: 700;
+  padding: 0.85rem 2.5rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(214, 40, 40, 0.4);
+  transition: background-color 0.3s ease;
+}
+.btn:hover {
+  background-color: #991f1f;
+}
+
+/* Footer */
+footer {
+  background-color: #338BA8;
+  color: white;
+  padding: 2rem 1rem;
+  margin-top: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+footer p {
+  margin: 0 0 1rem 0;
+}
+footer .col {
+  max-width: 320px;
+  margin-bottom: 1.5rem;
+}
+footer .col h4 {
+  margin-bottom: 0.8rem;
+  font-size: 1.1rem;
+  color: #f77f00;
+}
+footer .icon i {
+  font-size: 1.2rem;
+  margin-right: 12px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+footer .icon i:hover {
+  color: #f77f00;
+}
+footer .row img {
+  height: 50px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+footer img {
+  max-width: 100%;  /* Makes the image responsive */
+  height: auto;     /* Maintains aspect ratio */
+  width: 150px;     /* Set a specific width */
+  margin-top: 1rem; /* Optional: Adds some space above the image */
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    width: 180px;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  footer .col {
+    max-width: none;
+  }
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.product-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.product-card h3 {
+  margin: 0.5rem 0;
+  color: #003366;
+}
+
+.product-card strong {
+  color: #0066cc;
+  font-size: 1.1rem;
+}
+.services-list {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.services-list li {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #003366;
+}
+
+.form-section {
+  background: #f1f1f1;
+  padding: 2rem;
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+
+.booking-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.booking-form input,
+.booking-form select {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}

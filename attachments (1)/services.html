@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sports Shoes - Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Extra styles for Book Now button and services list */
+    .services-list {
+      list-style: none;
+      padding: 0;
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+    }
+    .services-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid #ddd;
+      font-size: 1.1rem;
+    }
+    .services-list li i {
+      color: #0066cc;
+      margin-right: 10px;
+      min-width: 20px;
+      text-align: center;
+    }
+    .book-now-btn {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+    .book-now-btn:hover {
+      background-color: #004a99;
+    }
+
+    #book-service {
+      max-width: 600px;
+      margin: 0 auto 3rem auto;
+      display: none; /* initially hidden */
+    }
+
+    /* Your existing styles for booking form */
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea {
+      width: 100%;
+      padding: 0.6rem 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    .booking-form textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>
+    <img src="logo.png" alt="Sports Shoes" class="logo"> Sports Shoes
+  </h1>
+
+  <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+
+  <nav id="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="mission.html">Mission & Vision</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="testimonials.html">Testimonials</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="faqs.html">FAQs</a></li>
+      <li><a href="profile.html">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section id="services">
+    <h2>Our One-Stop Sports Shoes</h2>
+    <ul class="services-list">
+      <li>
+        <span>Cushioning Support Upgrade</span>
+        <button class="book-now-btn" data-service="tuneup">Book Now</button>
+      </li>
+      <li>
+        <span>Arch & Footbed Customization</span>
+        <button class="book-now-btn" data-service="transmission">Book Now</button>
+      </li>
+      <li>
+        <span>Sole Replacement & Repair</span>
+        <button class="book-now-btn" data-service="oil">Book Now</button>
+      </li>
+      <li>
+        <span>Breathability & Ventilation Enhancement</span>
+        <button class="book-now-btn" data-service="battery">Book Now</button>
+      </li>
+      <li>
+        <span>Grip & Traction Optimization</span>
+        <button class="book-now-btn" data-service="fuel">Book Now</button>
+      </li>
+      <li>
+        <span>Odor Control & Cleaning</span>
+        <button class="book-now-btn" data-service="maintenance">Book Now</button>
+      </li>
+    </ul>
+  </section>
+
+  <section id="book-service">
+    <h3>Order Your Sports Shoes</h3>
+<form class="booking-form" id="shoeOrderForm">
+  <input type="text" placeholder="Full Name" required />
+  <input type="email" placeholder="Email Address" required />
+  <input type="tel" placeholder="Phone Number" required />
+  
+  <select id="shoeTypeSelect" required>
+    <option value="">Select Shoe Type</option>
+    <option value="running">Running Shoes</option>
+    <option value="basketball">Basketball Shoes</option>
+    <option value="soccer">Soccer Cleats</option>
+    <option value="tennis">Tennis Shoes</option>
+    <option value="training">Training Shoes</option>
+    <option value="casual">Casual Sneakers</option>
+  </select>
+  
+  <select id="sizeSelect" required>
+    <option value="">Select Shoe Size</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
+    <option value="11">11</option>
+    <option value="12">12</option>
+  </select>
+  
+  <select id="colorSelect" required>
+    <option value="">Select Color</option>
+    <option value="black">Black</option>
+    <option value="white">White</option>
+    <option value="red">Red</option>
+    <option value="blue">Blue</option>
+    <option value="green">Green</option>
+  </select>
+  
+  <textarea placeholder="Additional Notes (Optional)"></textarea>
+  
+  <button type="submit" class="btn">Submit Order</button>
+</form>
+
+
+    <div
+      id="confirmationMessage"
+      style="display: none; margin-top: 1rem; color: green; font-weight: 600;"
+    >
+      ✅ Your booking has been submitted successfully!
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="col">
+    <h4>Contact</h4>
+    <p><strong>Address:</strong> Airmens Village Barangay Mabiga Mabalacat Pampanga</p>
+    <p><strong>Phone:</strong> 09757163848</p>
+    <p><strong>Hours:</strong> Mon–Sat, 8AM–6PM</p>
+    <div class="follow">
+      <h4>Follow Us</h4>
+      <div class="icon">
+        <i class="fab fa-facebook-f" title="Facebook"></i>
+        <i class="fab fa-twitter" title="Twitter"></i>
+        <i class="fab fa-instagram" title="Instagram"></i>
+        <i class="fab fa-linkedin" title="LinkedIn"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col install">
+    <h4>Download Our App</h4>
+    <p>Get it on App Store or Google Play</p>
+    <div class="row">
+      <img src="app.jpg" alt="App Store" />
+      <img src="play.jpg" alt="Google Play" />
+    </div>
+    <p>Secure Payment Options</p>
+    <img src="pay.png" alt="Payment methods" />
+  </div>
+</footer>
+
+<script>
+  // Toggle nav menu on mobile
+  const toggleButton = document.getElementById('menu-toggle');
+  const navMenu = document.querySelector('nav ul');
+  toggleButton.addEventListener('click', () => {
+    navMenu.classList.toggle('show');
+  });
+
+  // Book Now buttons logic
+  const bookButtons = document.querySelectorAll('.book-now-btn');
+  const bookServiceSection = document.getElementById('book-service');
+  const serviceSelect = document.getElementById('serviceSelect');
+
+  bookButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const service = btn.getAttribute('data-service');
+      // Show the booking form section if hidden
+      if (bookServiceSection.style.display === 'none' || bookServiceSection.style.display === '') {
+        bookServiceSection.style.display = 'block';
+      }
+      // Set the service dropdown to the clicked service
+      serviceSelect.value = service;
+      // Scroll the form into view smoothly
+      bookServiceSection.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Form submission
+  const form = document.getElementById('bookingForm');
+  const confirmationMessage = document.getElementById('confirmationMessage');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    confirmationMessage.style.display = 'block';
+    form.reset();
+    // Hide booking form after submit (optional)
+    // bookServiceSection.style.display = 'none';
+
+    setTimeout(() => {
+      confirmationMessage.style.display = 'none';
+      // Optionally hide form again after confirmation disappears
+      // bookServiceSection.style.display = 'none';
+    }, 5000);
+  });
+</script>
+
+</body>
+</html>
